@@ -1,0 +1,15 @@
+[Unit]
+Description=Zendesk User Suspension Monitor
+After=network.target
+
+[Service]
+Type=simple
+User=derek
+WorkingDirectory=/opt/zendesk_monitor
+ExecStart=/opt/zendesk_monitor/venv/bin/python monitor.py
+Restart=always
+RestartSec=10
+EnvironmentFile=/opt/zendesk_monitor/.env
+
+[Install]
+WantedBy=multi-user.target
